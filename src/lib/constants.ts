@@ -8,15 +8,15 @@ export const isProd = process.env.NODE_ENV === 'production';
 // NODE_ENVに基づいてURLを設定
 export const setSiteUrl = {
   SITE_URL: {
-    DEV: 'http://dev.hoge.com/',
-    STG: 'http://stg.hoge.com/',
-    PROD: 'http://prod.hoge.com/',
+    DEV: 'https://tobiaskc.github.io/',
+    STG: 'https://tobiaskc.github.io/',
+    PROD: 'https://tobiaskc.github.io/',
   },
   BASE_URL: {
     STATUS: false,
-    DEV: '/hoge/',
-    STG: '/hoge/',
-    PROD: '/hoge/',
+    DEV: '/',
+    STG: '/',
+    PROD: '/',
   },
   ASSETS_URL: {
     STATUS: false,
@@ -74,13 +74,13 @@ export const getCurrentAssetsUrl = () => (ASSETS_URL.STATUS ? ASSETS_URL[getCurr
 
 // サイトの基本情報（環境に応じて動的に設定）
 export const SITE_CONFIG = {
-  name: 'これはサイト名です',
-  title: 'これはタイトルです',
-  description: 'これはディスクリプションです',
+  name: 'Tobias Casey',
+  title: 'Full-stack software engineer',
+  description: 'Tobias Casey is a Glasgow-based full-stack software engineer building thoughtful digital products.',
   url: getCurrentSiteUrl(),
-  author: 'あなたの名前',
-  locale: 'ja_JP',
-  defaultLocale: 'ja',
+  author: 'Tobias Casey',
+  locale: 'en_GB',
+  defaultLocale: 'en',
 } as const;
 
 // SEO関連のデフォルト設定

@@ -28,7 +28,7 @@
     "test:run": "vitest run",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest --coverage",
-    "build:github": "cross-env PUBLIC_BASE_URL=/astro-shadcn-template/ pnpm build"
+    "build:github": "cross-env PUBLIC_BASE_URL=/tobias-casey-portfolio/ pnpm build"
   },
   "dependencies": {
     "@aikidosec/safe-chain": "^1.1.7",

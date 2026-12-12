@@ -1,28 +1,11 @@
----
-// src/components/Header.astro
-import HelpDialog from './HelpDialog';
-import SettingsDialog from './SettingsDialog';
----
-
-<header
-  class='header bg-background/95 supports-backdrop-filter:bg-background/60 absolute top-0 z-50 w-full border-b backdrop-blur'
->
-  <div class='header_wrap container mx-auto flex h-14 items-center px-4'>
-    <div class='mr-4 flex flex-1'>
-      <a href='/' class='flex items-center space-x-2'>
-        <span class='truncate text-base font-bold sm:text-lg md:text-xl'>astro-shadcn-template</span>
-      </a>
-    </div>
-    <div class='flex flex-1 items-center justify-end space-x-2'>
-      <HelpDialog client:load />
-      <SettingsDialog client:load />
-    </div>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="wordmark" href="#top" aria-label="Tobias Casey home"><span class="mark">t<span>.</span></span><span class="wordmark-name">TOBIAS CASEY<small>INDEPENDENT ENGINEER</small></span></a>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#approach">Approach</a><a href="#toolkit">Toolkit</a></nav>
+    <a class="nav-contact" href="https://github.com/TobiasKC" target="_blank" rel="noreferrer">Get in touch <span>↗</span></a>
   </div>
 </header>
 
-<style lang='scss'>
-  .header {
-    .header_wrap {
-    }
-  }
+<style>
+  .site-header{position:absolute;inset:0 0 auto;z-index:10;height:82px}.nav-wrap{width:min(1160px,calc(100% - 48px));height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.wordmark{display:flex;align-items:center;gap:10px;color:var(--blue);text-decoration:none}.mark{font:italic 31px Georgia,serif;letter-spacing:-.12em}.mark span{color:var(--red)}.wordmark-name{font-size:9px;font-weight:700;letter-spacing:.12em}.wordmark-name small{display:block;margin-top:4px;font-size:7px;font-weight:400;letter-spacing:.14em;color:var(--muted)}nav{display:flex;gap:31px}nav a,.nav-contact{font-size:10px;color:var(--blue);text-decoration:none}nav a{color:var(--muted);transition:color .2s}nav a:hover{color:var(--red)}.nav-contact{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:6px}.nav-contact span{color:var(--red);padding-left:9px}@media(max-width:600px){.site-header{height:72px}.nav-wrap{width:calc(100% - 36px)}nav{gap:13px}nav a{font-size:9px}.nav-contact{font-size:9px}.wordmark-name{font-size:8px}.wordmark-name small{font-size:6px}}@media(max-width:390px){nav{gap:9px}.nav-wrap{width:calc(100% - 28px)}.nav-contact{font-size:8px}}
 </style>

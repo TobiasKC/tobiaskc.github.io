@@ -26,7 +26,7 @@ const outDirUrl = `./dist${getCurrentBaseUrl()}`; // 最後のスラッシュは
 const assetsDir = ASSETS_URL.STATUS ? new URL(assetsUrl).pathname.replace(/^\//, '') : '_astro';
 
 export default defineConfig({
-  site: process.env.PUBLIC_BASE_URL ? 'https://n-tong009.github.io' : siteUrl,
+  site: siteUrl,
   base: process.env.PUBLIC_BASE_URL ? process.env.PUBLIC_BASE_URL : baseUrl,
   outDir: process.env.PUBLIC_BASE_URL ? './dist' : outDirUrl,
   compressHTML: false, // htmlを圧縮するか否か デフォルトでは圧縮を解除しています。
@@ -109,7 +109,7 @@ export default defineConfig({
   server: e => ({
     port: e.command === 'dev' ? 4000 : 4321,
     host: true, // ローカルネットワーク上の他のデバイスからもアクセス可能にしています。
-    open: true, // サーバー起動時に自動的にブラウザを開くかどうかの設定
+    open: false,
   }),
   vite: {
     plugins: [tailwindcss()],
