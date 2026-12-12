@@ -1,4 +1,5 @@
 ---
+import cvPdf from "@/assets/CV.pdf?url";
 import Layout from '@/layouts/Layout.astro';
 import ProjectScreenshot from '@/components/ProjectScreenshot.astro';
 import Highlights from '@/components/Highlights.astro';
@@ -16,33 +17,36 @@ const projects = {
     number: '01', category: 'CLIMATE-TECH · ENVIRONMENTAL MONITORING', title: 'NatureCube',
     intro: 'A platform for environmental teams to organise projects, understand spatial data and monitor work across the organisations they serve.',
     role: 'Software Engineer at Okala · End-to-end product engineering',
-    context: 'NatureCube supports environmental monitoring work across 98 organisations, 119 projects and more than 500 users. The product brings operational workflows and spatial analysis together, helping teams make sense of environmental data in one place.',
+    context: 'Environmental teams were juggling project operations and spatial data across separate tools. NatureCube brings both into one place, so organisations can run their projects and understand what the data is telling them.',
     challenge: 'The platform needed to serve different organisations and projects while making complex geographic information useful to people doing practical environmental work. Access and workflows had to reflect the way teams collaborate.',
     features: ['Interactive maps', 'Spatial analytics', 'Data dashboards', 'Role-based access control', 'Multi-organisation workspaces', 'Project management', 'User management', 'Automated data pipelines'],
     highlights: ['Designed and scaled the platform to support 98 organisations, 119 projects and 500+ users.', 'Sole technical owner, responsible for architecture, implementation and deployment end to end.', 'Built dashboards and spatial analytics using Mapbox, Turf.js and GIS data types.', 'Delivered role-based access control across organisations, projects and users.', 'Built Python automation and data processing pipelines for internal operations and analytics.'],
     tags: ['React', 'TypeScript', 'GIS', 'Spatial analytics', 'Role-based access', 'Production systems'],
+    liveUrl: 'https://naturecube.io/', liveLabel: 'Visit naturecube.io',
     screenshot: 'NATURECUBE SCREENSHOT', mobileImage: naturecubeMobile, desktopImage: naturecubeDesktop
   },
   exomarket: {
     number: '02', category: 'MARKETPLACE · PRODUCTION SAAS', title: 'ExoMarket',
     intro: 'A two-sided specialist marketplace connecting buyers and sellers, with discovery, messaging, payments and the operational tools behind a transaction.',
     role: 'Founder · Full-stack product engineering',
-    context: 'ExoMarket is an independently owned marketplace SaaS. It supports the full buyer and seller journey, from discovering specialist listings to communicating, purchasing and managing fulfilment.',
-    challenge: 'Marketplace products combine many connected workflows: searchable inventory, seller subscriptions, buyer and seller communications, orders and payments. Search also needed to stay useful across more than 2.2 million database records.',
+    context: 'ExoMarket is a modern take on the specialist marketplace, built to help small businesses rank in Google and give them better tools for buying and selling. I founded it to cover the whole journey, from discovering a listing to messaging, paying and fulfilling the order.',
+    challenge: 'Marketplaces combine many connected workflows, including searchable inventory, seller subscriptions, messaging, orders and payments, and all of them have to stay consistent with each other. Search had to stay fast and forgiving across a very large taxonomy of names.',
     features: ['Magic Links Authentication', 'Media Storage', 'SEO Optimisation', 'CSV Upload', 'Fuzzy & substring search', 'Real-time messaging', 'Reviews & ratings', 'Stripe subscriptions & free trials', 'Promotion codes', 'Order lifecycle management', 'Seller analytics', 'Transactional email'],
     highlights: ['Cut search latency from 30+ seconds to under 5 seconds across 2.2M+ PostgreSQL records through indexing and query optimisation.', 'Architected the full stack on Next.js, PostgreSQL (Supabase) and Vercel, operated under independent LLC ownership.', 'Shipped end-to-end buyer–seller flows covering listings, real-time messaging, reviews, payments, orders and seller analytics.', 'Integrated Stripe subscriptions and feature gating, with free trials and promotion codes for onboarding.', 'Designed a scalable data model for marketplace workflows, transactions and messaging state, with Resend handling transactional email.'],
     tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase', 'Stripe', 'Search optimisation', 'Resend'],
+    liveUrl: 'https://exomarket.online/', liveLabel: 'Visit exomarket.online',
     screenshot: 'EXOMARKET SCREENSHOT', mobileImage: exomarketMobile, desktopImage: exomarketDesktop
   },
   'digital-field-assistant': {
     number: '03', category: 'MOBILE · FIELD TECHNOLOGY', title: 'Digital Field Assistant',
     intro: 'An offline-first mobile field tool for survey teams in Gabon, designed for mapping and data collection where connectivity cannot be assumed.',
     role: 'Software Engineer at Okala · Mobile architecture and delivery',
-    context: 'Field teams needed a dependable way to complete environmental assessment surveys in remote locations. The work supported assessments valued at $6M, so mobile reliability and continuity in the field mattered.',
+    context: 'Survey teams in Gabon needed a dependable way to complete environmental assessments in remote locations, where losing a day of data in the field is expensive and hard to recover.',
     challenge: 'The existing mobile codebase needed a stronger foundation, and field workflows had to remain useful when network access was unavailable. GPS tracking, local data and later synchronisation all had to work together.',
     features: ['Offline data capture', 'Background sync', 'GPS tracking', 'Interactive mapping', 'Survey workflows', 'Local SQLite storage'],
     highlights: ['Re-architected an outsourced codebase into a scalable Expo and React Native app, reaching production alpha within two months.', 'Enabled survey workflows for environmental assessments valued at $6M.', 'Built offline-first data capture on SQLite, with background sync pipelines and GPS tracking.', 'Diagnosed and resolved device-specific performance failures in production, notably on Google Pixel devices.'],
     tags: ['React Native', 'Expo', 'SQLite', 'GPS', 'Offline-first', 'Background sync', 'Mapping'],
+    liveUrl: 'https://play.google.com/store/apps/details?id=com.okala.digitalfieldassistant', liveLabel: 'Get it on Google Play',
     screenshot: 'FIELD APP SCREENSHOT', mobileImage: fieldMobile, desktopImage: fieldDesktop
   }
 };
@@ -54,6 +58,7 @@ export function getStaticPaths() {
 const slug = Astro.params.slug as keyof typeof projects;
 const project = projects[slug];
 if (!project) return Astro.redirect('/#work', 302);
+const cvUrl = cvPdf;
 const meta: PageMeta = { title: `${project.title} — Tobias Casey`, description: project.intro, ogType: 'article' };
 ---
 
@@ -65,7 +70,7 @@ const meta: PageMeta = { title: `${project.title} — Tobias Casey`, description
       <h1>{project.title}</h1>
       <p class="case-intro">{project.intro}</p>
       <p class="case-role">{project.role}</p>
-      <div class="case-tags">{project.tags.map((tag) => <span>{tag}</span>)}</div>
+      <a class="live-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">{project.liveLabel} <span aria-hidden="true">↗</span></a>
     </section>
     <ProjectScreenshot title={project.title} placeholder={project.screenshot} mobileImage={'mobileImage' in project ? project.mobileImage : undefined} desktopImage={'desktopImage' in project ? project.desktopImage : undefined} />
     <section class="case-content shell">
@@ -74,12 +79,12 @@ const meta: PageMeta = { title: `${project.title} — Tobias Casey`, description
         <section><p class="eyebrow">IMPACT</p><h2>Highlights</h2><Highlights items={project.highlights} /></section>
         <section><p class="eyebrow">CAPABILITIES</p><h2>Features</h2><Features items={project.features} /></section>
       </div>
-      <aside class="case-sidebar"><span>ROLE</span><p>{project.role}</p><span>SKILLS USED</span><div class="case-tags">{project.tags.map((tag) => <span>{tag}</span>)}</div><a href="mailto:tobycasey@live.co.uk">Discuss a similar project ↗</a></aside>
+      <aside class="case-sidebar"><span>ROLE</span><p>{project.role}</p><span>SKILLS USED</span><div class="case-tags">{project.tags.map((tag) => <span>{tag}</span>)}</div><span>LIVE</span><p><a href={project.liveUrl} target="_blank" rel="noopener noreferrer">{project.liveLabel} ↗</a></p><a href="mailto:tobycasey@live.co.uk">Discuss a similar project ↗</a><a href={cvUrl} download="Tobias-Casey-CV.pdf">Download CV ↓</a></aside>
     </section>
     <section class="next-project shell"><a href="/#work">← Explore more selected work</a><a href="mailto:tobycasey@live.co.uk">Have a project in mind? Get in touch ↗</a></section>
   </main>
 </Layout>
 
 <style>
-  .shell{width:min(1000px,calc(100% - 48px));margin-inline:auto}.case-hero{padding-top:132px;padding-bottom:44px}.back-link,.next-project a{font-size:11px;color:var(--blue);text-decoration:none}.eyebrow{margin-top:48px;font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--blue)}h1{font-size:clamp(54px,9vw,100px);line-height:.95;letter-spacing:-.075em;margin:18px 0 22px}.case-intro{font:clamp(19px,2.7vw,27px)/1.45 Georgia,serif;max-width:740px;color:var(--blue);margin:0}.case-role{margin-top:24px;font-size:12px;color:var(--muted)}.case-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.case-tags span{padding:8px 11px;border:1px solid var(--line);border-radius:999px;font-size:10px;color:var(--blue)}.case-content{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:90px;padding-top:86px;padding-bottom:75px}.case-main section{margin-bottom:54px}.case-main .eyebrow{margin:0 0 13px}.case-main h2{font-size:30px;letter-spacing:-.05em;margin:0 0 16px}.case-main p,.case-main li{font-size:14px;line-height:1.85;color:var(--muted)}.case-main ul{padding-left:20px}.case-main li{padding:0 0 10px}.case-sidebar{align-self:start;position:sticky;top:30px;border-top:1px solid var(--line);padding-top:19px}.case-sidebar>span{font-size:9px;letter-spacing:.12em;color:var(--muted)}.case-sidebar p{font-size:12px;line-height:1.6;margin:9px 0 24px}.case-sidebar .case-tags{margin:10px 0 25px;gap:6px}.case-sidebar .case-tags span{font-size:9px;padding:6px 8px}.case-sidebar>a{font-size:11px;font-weight:700;color:var(--blue);text-decoration:none}.next-project{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px;padding-bottom:55px;gap:20px}@media(max-width:700px){.shell{width:calc(100% - 36px)}.case-hero{padding-top:106px}.case-content{grid-template-columns:1fr;gap:5px;padding-top:55px}.case-sidebar{position:static}.case-main section{margin-bottom:40px}.next-project{flex-direction:column}.eyebrow{margin-top:40px}}
+  .shell{width:min(1000px,calc(100% - 48px));margin-inline:auto}.case-hero{padding-top:132px;padding-bottom:44px}.back-link,.next-project a{font-size:11px;color:var(--blue);text-decoration:none}.eyebrow{margin-top:48px;font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--blue)}h1{font-size:clamp(54px,9vw,100px);line-height:.95;letter-spacing:-.075em;margin:18px 0 22px}.case-intro{font:clamp(19px,2.7vw,27px)/1.45 Georgia,serif;max-width:740px;color:var(--blue);margin:0}.case-role{margin-top:24px;font-size:12px;color:var(--muted)}.live-link{display:inline-flex;align-items:center;gap:18px;margin-top:26px;min-height:45px;padding:0 18px;background:var(--blue);color:var(--paper);font-size:12px;font-weight:700;text-decoration:none;transition:background .2s,transform .2s}.live-link:hover{background:var(--red);transform:translateY(-3px)}.live-link span{font-size:16px}.case-sidebar p a{color:var(--blue);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}.case-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.case-tags span{padding:8px 11px;border:1px solid var(--line);border-radius:999px;font-size:10px;color:var(--blue)}.case-content{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:90px;padding-top:86px;padding-bottom:75px}.case-main section{margin-bottom:54px}.case-main .eyebrow{margin:0 0 13px}.case-main h2{font-size:30px;letter-spacing:-.05em;margin:0 0 16px}.case-main p,.case-main li{font-size:14px;line-height:1.85;color:var(--muted)}.case-main ul{padding-left:20px}.case-main li{padding:0 0 10px}.case-sidebar{align-self:start;position:sticky;top:30px;border-top:1px solid var(--line);padding-top:19px}.case-sidebar>span{font-size:9px;letter-spacing:.12em;color:var(--muted)}.case-sidebar p{font-size:12px;line-height:1.6;margin:9px 0 24px}.case-sidebar .case-tags{margin:10px 0 25px;gap:6px}.case-sidebar .case-tags span{font-size:9px;padding:6px 8px}.case-sidebar>a{display:block;font-size:11px;font-weight:700;color:var(--blue);text-decoration:none;margin-bottom:12px}.next-project{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px;padding-bottom:55px;gap:20px}@media(max-width:700px){.shell{width:calc(100% - 36px)}.case-hero{padding-top:106px}.case-content{grid-template-columns:1fr;gap:5px;padding-top:55px}.case-sidebar{position:static}.case-main section{margin-bottom:40px}.next-project{flex-direction:column}.eyebrow{margin-top:40px}}
 </style>

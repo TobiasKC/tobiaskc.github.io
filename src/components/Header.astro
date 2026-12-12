@@ -1,12 +1,31 @@
 ---
 const email = 'tobycasey@live.co.uk';
 const linkedin = 'https://www.linkedin.com/in/tobycasey/';
+
+// Ordered to match the sections on the home page.
+const links = [
+  { id: 'work', label: 'Work' },
+  { id: 'toolkit', label: 'Skills' },
+  { id: 'about', label: 'About' },
+  { id: 'approach', label: 'Process', className: 'nav-optional' },
+  { id: 'contact', label: 'Contact', className: 'nav-contact-link' },
+];
+const isProjectPage = Astro.url.pathname.startsWith('/projects/');
 ---
 
 <header class="site-header">
   <div class="nav-wrap">
     <a class="wordmark" href="/#top" aria-label="Tobias Casey home"><span class="mark">t<span>.</span></span><span class="wordmark-name">TOBIAS CASEY<small>INDEPENDENT ENGINEER</small></span></a>
-    <nav aria-label="Main navigation"><a href="/#about">About</a><a href="/#work">Work</a><a href="/#toolkit">Skills</a></nav>
+    <nav aria-label="Main navigation">
+      {links.map((link) => (
+        <a
+          href={`/#${link.id}`}
+          data-nav={link.id}
+          class:list={[link.className]}
+          aria-current={link.id === 'work' && isProjectPage ? 'true' : undefined}
+        >{link.label}</a>
+      ))}
+    </nav>
     <div class="nav-contact" aria-label="Contact">
       <a class="icon-btn" href={`mailto:${email}`} aria-label={`Email ${email}`} title={email}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
@@ -25,18 +44,45 @@ const linkedin = 'https://www.linkedin.com/in/tobycasey/';
 </header>
 
 <style>
-  .site-header{position:absolute;inset:0 0 auto;z-index:10;height:82px}.nav-wrap{width:min(1160px,calc(100% - 48px));height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.wordmark{display:flex;align-items:center;gap:10px;color:var(--blue);text-decoration:none}.mark{font:italic 31px Georgia,serif;letter-spacing:-.12em}.mark span{color:var(--red)}.wordmark-name{font-size:9px;font-weight:700;letter-spacing:.12em}.wordmark-name small{display:block;margin-top:4px;font-size:7px;font-weight:400;letter-spacing:.14em;color:var(--muted)}nav{display:flex;gap:31px}nav a{font-size:10px;text-decoration:none;color:var(--muted);transition:color .2s}nav a:hover{color:var(--red)}
+  .site-header{position:absolute;inset:0 0 auto;z-index:10;height:82px}.nav-wrap{width:min(1160px,calc(100% - 48px));height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.wordmark{display:flex;align-items:center;gap:10px;color:var(--blue);text-decoration:none}.mark{font:italic 31px Georgia,serif;letter-spacing:-.12em}.mark span{color:var(--red)}.wordmark-name{font-size:9px;font-weight:700;letter-spacing:.12em}.wordmark-name small{display:block;margin-top:4px;font-size:7px;font-weight:400;letter-spacing:.14em;color:var(--muted)}nav{display:flex;gap:31px}nav a{font-size:10px;text-decoration:none;color:var(--muted);transition:color .2s}nav a:hover{color:var(--red)}nav a[aria-current]{color:var(--blue);font-weight:700}nav a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
   .nav-contact{display:flex;align-items:center;gap:4px}.divider{width:1px;height:16px;margin:0 4px;background:var(--line)}
   .icon-btn{width:32px;height:32px;display:grid;place-items:center;padding:0;border:0;background:transparent;color:var(--blue);cursor:pointer;transition:color .2s}.icon-btn:hover{color:var(--red)}.icon-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
   .icon-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.icon-btn svg.icon-fill{width:15px;height:15px;fill:currentColor;stroke:none}
   .copy-email .icon-check{display:none;color:var(--red)}.copy-email.copied .icon-copy{display:none}.copy-email.copied .icon-check{display:block}
   .toast{position:fixed;left:50%;bottom:28px;z-index:100;display:flex;align-items:center;gap:11px;padding:13px 18px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--red);box-shadow:0 18px 50px #00304922;color:var(--blue);font-size:11px;font-weight:700;letter-spacing:.08em;opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .25s,transform .25s}.toast.show{opacity:1;transform:translate(-50%,0)}.toast-mark{color:var(--red);font-size:13px}
   @media(prefers-reduced-motion:reduce){.toast{transition:opacity .2s;transform:translate(-50%,0)}}
-  @media(max-width:600px){.site-header{height:72px}.nav-wrap{width:calc(100% - 36px)}nav{gap:13px}nav a{font-size:9px}.wordmark-name{font-size:8px}.wordmark-name small{font-size:6px}.icon-btn{width:28px;height:28px}.icon-btn svg{width:15px;height:15px}.icon-btn svg.icon-fill{width:13px;height:13px}.nav-contact{gap:0}}
+  @media(max-width:600px){.site-header{height:72px}.nav-wrap{width:calc(100% - 36px)}nav{gap:13px}nav a{font-size:9px}.wordmark-name{font-size:8px}.wordmark-name small{font-size:6px}.icon-btn{width:28px;height:28px}.icon-btn svg{width:15px;height:15px}.icon-btn svg.icon-fill{width:13px;height:13px}.nav-contact{gap:0}.nav-contact-link{display:none}}
+  @media(max-width:440px){.nav-optional{display:none}}
   @media(max-width:390px){nav{gap:9px}.nav-wrap{width:calc(100% - 28px)}.icon-btn{width:26px}.divider{margin:0 2px}}
 </style>
 
 <script>
+  // Highlight the nav link for the home-page section currently in view.
+  const navLinks = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('nav a[data-nav]')].map((a) => [a.dataset.nav!, a]),
+  );
+  const sections = [...navLinks.keys()]
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+  if (sections.length && 'IntersectionObserver' in window) {
+    const visible = new Set<string>();
+    const update = () => {
+      // The last section may be too short to reach the trigger band, so pick it at the page bottom.
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      const current = atBottom ? sections.at(-1)?.id : sections.find((el) => visible.has(el.id))?.id;
+      navLinks.forEach((a, id) => (id === current ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
+        update();
+      },
+      { rootMargin: '-40% 0px -55% 0px' },
+    );
+    sections.forEach((el) => observer.observe(el));
+    window.addEventListener('scroll', update, { passive: true });
+  }
+
   document.querySelectorAll<HTMLButtonElement>('.copy-email').forEach((btn) => {
     let timer: number | undefined;
     const toast = document.querySelector<HTMLElement>('[data-copy-toast]');
