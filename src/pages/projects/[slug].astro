@@ -1,5 +1,12 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import ProjectScreenshot from '@/components/ProjectScreenshot.astro';
+import exomarketDesktop from '@/assets/exomarket/exomarket-desktop.jpeg';
+import exomarketMobile from '@/assets/exomarket/exomarket-mobile.jpeg';
+import naturecubeDesktop from '@/assets/naturecube/naturecube-desktop.png';
+import naturecubeMobile from '@/assets/naturecube/naturecube-mobile.png';
+import fieldDesktop from '@/assets/naturecubefield/naturecubefield-desktop.png';
+import fieldMobile from '@/assets/naturecubefield/naturecubefield-mobile.png';
 import type { PageMeta } from '@/lib/constants';
 
 const projects = {
@@ -12,7 +19,7 @@ const projects = {
     work: ['Built and evolved production web product features across the full stack.', 'Developed spatial analytics and data-rich dashboard experiences.', 'Supported role-based access control for organisations, projects and users.', 'Owned delivery and production support as part of end-to-end engineering work.'],
     outcome: 'A production environmental monitoring platform serving 98 organisations, 119 projects and 500+ users.',
     tags: ['React', 'TypeScript', 'GIS', 'Spatial analytics', 'Role-based access', 'Production systems'],
-    image: 'IMAGE SLOT · NATURECUBE SCREENSHOT'
+    screenshot: 'NATURECUBE SCREENSHOT', mobileImage: naturecubeMobile, desktopImage: naturecubeDesktop
   },
   exomarket: {
     number: '02', category: 'MARKETPLACE · PRODUCTION SAAS', title: 'ExoMarket',
@@ -23,7 +30,7 @@ const projects = {
     work: ['Designed and built a full-stack product using Next.js, PostgreSQL, Supabase and Vercel.', 'Implemented listing discovery, fuzzy and substring search, messaging, reviews and seller analytics.', 'Built subscription plans, trials and promotion code support with Stripe.', 'Created transaction and order lifecycle workflows, plus transactional email using Resend.', 'Optimised search queries and indexing across taxonomy and vernacular data.'],
     outcome: 'Reduced search query latency from more than 30 seconds to under 5 seconds across 2.2M+ records, while delivering the core marketplace lifecycle.',
     tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase', 'Stripe', 'Search optimisation', 'Resend'],
-    image: 'IMAGE SLOT · EXOMARKET SCREENSHOT'
+    screenshot: 'EXOMARKET SCREENSHOT', mobileImage: exomarketMobile, desktopImage: exomarketDesktop
   },
   'digital-field-assistant': {
     number: '03', category: 'MOBILE · FIELD TECHNOLOGY', title: 'Digital Field Assistant',
@@ -34,7 +41,7 @@ const projects = {
     work: ['Re-architected an outsourced mobile codebase into a scalable Expo and React Native application.', 'Built offline-first survey workflows using SQLite for local data.', 'Implemented background sync pipelines for reconnecting and transferring field records.', 'Added GPS tracking and mapping support for survey activity.', 'Delivered a production alpha within two months.'],
     outcome: 'A production-ready field companion supporting remote survey workflows, with offline data capture and background synchronisation.',
     tags: ['React Native', 'Expo', 'SQLite', 'GPS', 'Offline-first', 'Background sync', 'Mapping'],
-    image: 'IMAGE SLOT · FIELD APP SCREENSHOT'
+    screenshot: 'FIELD APP SCREENSHOT', mobileImage: fieldMobile, desktopImage: fieldDesktop
   }
 };
 
@@ -58,7 +65,7 @@ const meta: PageMeta = { title: `${project.title} — Tobias Casey`, description
       <p class="case-role">{project.role}</p>
       <div class="case-tags">{project.tags.map((tag) => <span>{tag}</span>)}</div>
     </section>
-    <section class="case-image shell" aria-label="Project screenshot placeholder"><span>⌖</span><strong>{project.image}</strong><small>Replace this space with project imagery</small></section>
+    <ProjectScreenshot title={project.title} placeholder={project.screenshot} mobileImage={'mobileImage' in project ? project.mobileImage : undefined} desktopImage={'desktopImage' in project ? project.desktopImage : undefined} />
     <section class="case-content shell">
       <div class="case-main">
         <section><p class="eyebrow">OVERVIEW</p><h2>The project</h2><p>{project.context}</p></section>
@@ -73,5 +80,5 @@ const meta: PageMeta = { title: `${project.title} — Tobias Casey`, description
 </Layout>
 
 <style>
-  .shell{width:min(1000px,calc(100% - 48px));margin-inline:auto}.case-hero{padding-top:132px;padding-bottom:44px}.back-link,.next-project a{font-size:11px;color:var(--blue);text-decoration:none}.eyebrow{margin-top:48px;font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--blue)}h1{font-size:clamp(54px,9vw,100px);line-height:.95;letter-spacing:-.075em;margin:18px 0 22px}.case-intro{font:clamp(19px,2.7vw,27px)/1.45 Georgia,serif;max-width:740px;color:var(--blue);margin:0}.case-role{margin-top:24px;font-size:12px;color:var(--muted)}.case-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.case-tags span{padding:8px 11px;border:1px solid var(--line);border-radius:999px;font-size:10px;color:var(--blue)}.case-image{height:clamp(260px,48vw,510px);background:linear-gradient(135deg,#e8e2d4,#d7e5df);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;color:var(--blue);border:1px solid var(--line)}.case-image span{font-size:32px;color:var(--red)}.case-image strong{font-size:10px;letter-spacing:.15em}.case-image small{font-size:10px;color:var(--muted)}.case-content{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:90px;padding-top:86px;padding-bottom:75px}.case-main section{margin-bottom:54px}.case-main .eyebrow{margin:0 0 13px}.case-main h2{font-size:30px;letter-spacing:-.05em;margin:0 0 16px}.case-main p,.case-main li{font-size:14px;line-height:1.85;color:var(--muted)}.case-main ul{padding-left:20px}.case-main li{padding:0 0 10px}.case-sidebar{align-self:start;position:sticky;top:30px;border-top:1px solid var(--line);padding-top:19px}.case-sidebar>span{font-size:9px;letter-spacing:.12em;color:var(--muted)}.case-sidebar p{font-size:12px;line-height:1.6;margin:9px 0 24px}.case-sidebar .case-tags{margin:10px 0 25px;gap:6px}.case-sidebar .case-tags span{font-size:9px;padding:6px 8px}.case-sidebar>a{font-size:11px;font-weight:700;color:var(--blue);text-decoration:none}.next-project{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px;padding-bottom:55px;gap:20px}@media(max-width:700px){.shell{width:calc(100% - 36px)}.case-hero{padding-top:106px}.case-content{grid-template-columns:1fr;gap:5px;padding-top:55px}.case-sidebar{position:static}.case-main section{margin-bottom:40px}.next-project{flex-direction:column}.eyebrow{margin-top:40px}}
+  .shell{width:min(1000px,calc(100% - 48px));margin-inline:auto}.case-hero{padding-top:132px;padding-bottom:44px}.back-link,.next-project a{font-size:11px;color:var(--blue);text-decoration:none}.eyebrow{margin-top:48px;font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--blue)}h1{font-size:clamp(54px,9vw,100px);line-height:.95;letter-spacing:-.075em;margin:18px 0 22px}.case-intro{font:clamp(19px,2.7vw,27px)/1.45 Georgia,serif;max-width:740px;color:var(--blue);margin:0}.case-role{margin-top:24px;font-size:12px;color:var(--muted)}.case-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.case-tags span{padding:8px 11px;border:1px solid var(--line);border-radius:999px;font-size:10px;color:var(--blue)}.case-content{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:90px;padding-top:86px;padding-bottom:75px}.case-main section{margin-bottom:54px}.case-main .eyebrow{margin:0 0 13px}.case-main h2{font-size:30px;letter-spacing:-.05em;margin:0 0 16px}.case-main p,.case-main li{font-size:14px;line-height:1.85;color:var(--muted)}.case-main ul{padding-left:20px}.case-main li{padding:0 0 10px}.case-sidebar{align-self:start;position:sticky;top:30px;border-top:1px solid var(--line);padding-top:19px}.case-sidebar>span{font-size:9px;letter-spacing:.12em;color:var(--muted)}.case-sidebar p{font-size:12px;line-height:1.6;margin:9px 0 24px}.case-sidebar .case-tags{margin:10px 0 25px;gap:6px}.case-sidebar .case-tags span{font-size:9px;padding:6px 8px}.case-sidebar>a{font-size:11px;font-weight:700;color:var(--blue);text-decoration:none}.next-project{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px;padding-bottom:55px;gap:20px}@media(max-width:700px){.shell{width:calc(100% - 36px)}.case-hero{padding-top:106px}.case-content{grid-template-columns:1fr;gap:5px;padding-top:55px}.case-sidebar{position:static}.case-main section{margin-bottom:40px}.next-project{flex-direction:column}.eyebrow{margin-top:40px}}
 </style>
