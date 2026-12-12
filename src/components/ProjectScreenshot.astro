@@ -4,20 +4,39 @@ interface Props {
   mobileImage?: ImageMetadata;
   desktopImage?: ImageMetadata;
   placeholder: string;
+  labels?: {
+    section: string;
+    device: string;
+    legend: string;
+    desktop: string;
+    mobile: string;
+    desktopAlt: string;
+    mobileAlt: string;
+  };
 }
 
 const { title, mobileImage, desktopImage, placeholder } = Astro.props;
+const labels = Astro.props.labels ?? {
+  section: `${title} screenshots`,
+  device: 'Screenshot device',
+  legend: 'View screenshot',
+  desktop: 'Desktop',
+  mobile: 'Mobile',
+  desktopAlt: `${title} desktop screenshot`,
+  mobileAlt: `${title} mobile screenshot`,
+};
+const group = `device-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 ---
 
-<section class="project-screenshot shell" aria-label={`${title} screenshots`}>
-  <fieldset class="device-picker" aria-label="Screenshot device">
-    <legend>View screenshot</legend>
-    <label><input type="radio" name={`device-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} value="desktop" checked /> Desktop</label>
-    <label><input type="radio" name={`device-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} value="mobile" /> Mobile</label>
+<section class="project-screenshot shell" aria-label={labels.section}>
+  <fieldset class="device-picker" aria-label={labels.device}>
+    <legend>{labels.legend}</legend>
+    <label><input type="radio" name={group} value="desktop" checked /> {labels.desktop}</label>
+    <label><input type="radio" name={group} value="mobile" /> {labels.mobile}</label>
   </fieldset>
   <div class="screenshot-frame">
-    {desktopImage ? <img class="screenshot-image" data-device="desktop" src={desktopImage.src} alt={`${title} desktop screenshot`} /> : <div class="screenshot-placeholder" data-device="desktop"><span>⌖</span><strong>{placeholder} · DESKTOP</strong><small>Replace this space with project imagery</small></div>}
-    {mobileImage ? <img class="screenshot-image" data-device="mobile" src={mobileImage.src} alt={`${title} mobile screenshot`} hidden /> : <div class="screenshot-placeholder" data-device="mobile" hidden><span>⌖</span><strong>{placeholder} · MOBILE</strong><small>Replace this space with project imagery</small></div>}
+    {desktopImage ? <img class="screenshot-image" data-device="desktop" src={desktopImage.src} alt={labels.desktopAlt} /> : <div class="screenshot-placeholder" data-device="desktop"><span>⌖</span><strong>{placeholder} · DESKTOP</strong><small>Replace this space with project imagery</small></div>}
+    {mobileImage ? <img class="screenshot-image" data-device="mobile" src={mobileImage.src} alt={labels.mobileAlt} hidden /> : <div class="screenshot-placeholder" data-device="mobile" hidden><span>⌖</span><strong>{placeholder} · MOBILE</strong><small>Replace this space with project imagery</small></div>}
   </div>
 </section>
 
@@ -51,10 +70,10 @@ const { title, mobileImage, desktopImage, placeholder } = Astro.props;
   .device-picker legend{float:left;margin:0 4px 0 0;padding:0;color:var(--blue);font-size:12px;font-weight:600}
   .device-picker label{display:flex;align-items:center;gap:6px;cursor:pointer}
   .device-picker input{accent-color:var(--blue)}
-  .screenshot-frame{display:flex;justify-content:center;align-items:flex-start;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#e8e2d4}
+  .screenshot-frame{display:flex;justify-content:center;align-items:flex-start;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--screen-bg)}
   .screenshot-image{display:block;width:100%;height:auto}
   .screenshot-image[data-device="mobile"]{width:auto;max-width:min(100%,360px);max-height:min(72vh,640px);border-radius:18px;box-shadow:0 16px 40px #18251e30}
-  .project-screenshot[data-view="mobile"] .screenshot-frame{align-items:center;padding:clamp(14px,3vw,28px);background:radial-gradient(ellipse at 50% 35%,#f5f3ea 0%,#e5e8df 72%,#dce2d8 100%)}
+  .project-screenshot[data-view="mobile"] .screenshot-frame{align-items:center;padding:clamp(14px,3vw,28px);background:var(--screen-gradient)}
   .screenshot-image[hidden],.screenshot-placeholder[hidden]{display:none}
   .screenshot-placeholder{width:100%;min-height:clamp(260px,48vw,510px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;color:var(--blue)}
   .screenshot-placeholder span{font-size:32px;color:var(--red)}.screenshot-placeholder strong{font-size:10px;letter-spacing:.15em}.screenshot-placeholder small{font-size:10px;color:var(--muted)}

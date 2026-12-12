@@ -1,0 +1,56 @@
+---
+import { getLocale, t } from '@/i18n/utils';
+
+const ui = t(getLocale(Astro.url));
+---
+
+<button
+  class="theme-toggle"
+  type="button"
+  aria-pressed="false"
+  aria-label={ui.tools.toDark}
+  title={ui.tools.toDark}
+  data-label-dark={ui.tools.toDark}
+  data-label-light={ui.tools.toLight}
+>
+  <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.99 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.78 9.79Z" /></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+</button>
+
+<style>
+  .theme-toggle{width:32px;height:32px;display:grid;place-items:center;padding:0;border:0;background:transparent;color:var(--blue);cursor:pointer;transition:color .2s}
+  .theme-toggle:hover{color:var(--red)}
+  .theme-toggle:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .theme-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .icon-sun{display:none}
+  :global(html.dark) .icon-sun{display:block}
+  :global(html.dark) .icon-moon{display:none}
+  @media(max-width:600px){.theme-toggle{width:28px;height:28px}.theme-toggle svg{width:15px;height:15px}}
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.theme-toggle');
+  const sync = () => {
+    const dark = document.documentElement.classList.contains('dark');
+    buttons.forEach((btn) => {
+      const label = (dark ? btn.dataset.labelLight : btn.dataset.labelDark) ?? '';
+      btn.setAttribute('aria-pressed', String(dark));
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    });
+  };
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+      } catch {
+        /* storage unavailable: the choice lasts for this page view only */
+      }
+      sync();
+    }),
+  );
+  // The inline head script may also flip the class when the OS theme changes.
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  sync();
+</script>

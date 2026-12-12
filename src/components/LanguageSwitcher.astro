@@ -1,0 +1,56 @@
+---
+import { localeLabels } from '@/i18n/config';
+import { alternatePaths, getLocale, t } from '@/i18n/utils';
+
+const current = getLocale(Astro.url);
+const ui = t(current);
+const options = alternatePaths(Astro.url);
+---
+
+<details class="lang-switcher">
+  <summary aria-label={`${ui.tools.language}: ${localeLabels[current].name}`} title={ui.tools.language}>
+    {localeLabels[current].short}<span class="caret" aria-hidden="true">▾</span>
+  </summary>
+  <ul>
+    {options.map(({ locale, path }) => (
+      <li>
+        <a href={path} hreflang={locale} lang={locale} aria-current={locale === current ? 'true' : undefined}>
+          <span class="code">{localeLabels[locale].short}</span>{localeLabels[locale].name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<style>
+  .lang-switcher{position:relative}
+  summary{list-style:none;height:32px;display:flex;align-items:center;gap:5px;padding:0 6px;color:var(--blue);font-size:10px;font-weight:700;letter-spacing:.1em;cursor:pointer;transition:color .2s;user-select:none}
+  summary::-webkit-details-marker{display:none}
+  summary:hover{color:var(--red)}
+  summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .caret{font-size:8px;transition:transform .2s}
+  details[open] .caret{transform:rotate(180deg)}
+  ul{position:absolute;right:0;top:calc(100% + 8px);z-index:20;min-width:150px;margin:0;padding:6px;list-style:none;background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 50px var(--shadow)}
+  a{display:flex;align-items:center;gap:12px;padding:9px 10px;color:var(--blue);font-size:12px;text-decoration:none}
+  a:hover{background:var(--paper-deep);color:var(--red)}
+  a[aria-current]{font-weight:700}
+  a:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+  .code{width:20px;font-size:9px;letter-spacing:.1em;color:var(--muted)}
+  a[aria-current] .code{color:var(--red)}
+  @media(max-width:600px){summary{height:28px;padding:0 4px;font-size:9px}}
+</style>
+
+<script>
+  // Close the menu on outside click or Escape.
+  document.querySelectorAll<HTMLDetailsElement>('.lang-switcher').forEach((menu) => {
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+    });
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  });
+</script>

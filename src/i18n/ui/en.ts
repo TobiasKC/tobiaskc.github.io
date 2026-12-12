@@ -1,0 +1,162 @@
+export const en = {
+  meta: {
+    title: 'Tobias Casey — Full-stack software engineer, web & mobile',
+    description:
+      'Full-stack engineer with five years shipping production web and mobile products. Available for freelance projects and full-time roles.',
+  },
+  nav: {
+    main: 'Main navigation',
+    home: 'Tobias Casey home',
+    tagline: 'INDEPENDENT ENGINEER',
+    work: 'Work',
+    skills: 'Skills',
+    about: 'About',
+    process: 'Process',
+    contact: 'Contact',
+  },
+  tools: {
+    language: 'Change language',
+    toDark: 'Switch to dark mode',
+    toLight: 'Switch to light mode',
+  },
+  footer: {
+    contact: 'Contact',
+    rights: 'All rights reserved.',
+    email: 'Email {email}',
+    copy: 'Copy email address',
+    copied: 'Email address copied',
+    toast: 'Email copied to clipboard',
+    linkedin: 'LinkedIn profile',
+  },
+  common: {
+    downloadCv: 'Download CV',
+    availability: 'OPEN TO FREELANCE & FULL-TIME',
+  },
+  hero: {
+    location: 'GLASGOW, UK',
+    titleLine1: 'Good software',
+    titleLine2: 'should feel',
+    titleAccent: 'inevitable.',
+    intro:
+      'I’m Tobias, a full-stack engineer who turns complex ideas into dependable web and mobile products, from first release to the hard parts of a growing system. Recently: marketplace search across 2.2M records cut from 30+ seconds to under 5, and an offline field app supporting $6M of environmental surveys.',
+    ctaWork: 'Explore selected work',
+    ctaTalk: 'Let’s talk',
+    metaYears: '5 YEARS IN PRODUCTION',
+    metaStack: 'WEB · MOBILE · DATA',
+    artAria: 'Abstract orbital illustration',
+    figLabel: 'FIG. 01',
+    figLine1: 'Ideas into',
+    figLine2: 'interfaces',
+    independent: 'INDEPENDENT BY DESIGN',
+    curiosityLine1: 'Curiosity',
+    curiosityLine2: 'in motion',
+  },
+  work: {
+    eyebrow: 'SELECTED CASE STUDIES',
+    title: 'Selected',
+    titleAccent: 'work.',
+    asideLine1: 'Three production products, each',
+    asideLine2: 'built and run by me end to end.',
+    readCaseStudy: 'Read the case study',
+    readCaseStudyAria: 'Read the {title} case study',
+  },
+  toolkit: {
+    eyebrow: 'TOOLKIT',
+    title: 'What I bring to the',
+    titleAccent: 'work.',
+    asideLine1: 'A practical toolkit for shipping,',
+    asideLine2: 'improving and supporting products.',
+    note: 'Experience across enterprise climate analytics at Willis Towers Watson, startup products as sole engineer, and a marketplace I founded.',
+    foot: 'ENTERPRISE · STARTUP · FOUNDER',
+    searchPlaceholder: 'Looking for a skill?',
+    searchAria: 'Search skills',
+    countOne: '{count} skill',
+    countOther: '{count} skills',
+    carouselAria: 'Skills carousel',
+    empty: 'No skills found. Try another search.',
+    viewAll: 'View all',
+    prev: 'Show previous skill',
+    next: 'Show next skill',
+    groups: {
+      Frontend: 'Frontend',
+      Mobile: 'Mobile',
+      Backend: 'Backend',
+      Data: 'Data',
+      Spatial: 'Spatial',
+      Payments: 'Payments',
+      State: 'State',
+    },
+    dialogEyebrow: 'FULL TOOLKIT',
+    dialogTitle: 'All skills',
+    dialogClose: 'Close skills list',
+  },
+  about: {
+    eyebrow: 'ABOUT ME',
+    title: 'Engineer by trade.',
+    titleAccent: 'Curious by nature.',
+    p1: 'I’m a Glasgow-based engineer with five years across SaaS, climate-tech and data-heavy platforms. At Willis Towers Watson I built React and Python features for a climate-risk platform modelling around 7,000 public companies, working closely with climate scientists on data quality. At Okala I’m the sole engineer across several production web and mobile products.',
+    p2: 'Before that I was the sole frontend developer at Practical Software, and I’ve mentored bootcamp students learning full-stack development. My background is an MSc in Zoology, which is part of why climate and environmental work matters to me. I bring clear communication, pragmatic decisions and care for what happens after launch.',
+    cta: 'Discuss a project',
+  },
+  approach: {
+    eyebrow: 'OPEN FOR PROJECTS',
+    title: 'Got a project',
+    titleAccent: 'in mind?',
+    lede: 'I’m taking on freelance and contract work. Whether it’s a new product, a codebase that needs rescuing or a performance problem nobody can pin down, I handle the full process end to end, so you always know what’s happening, what it costs and what you’ll get.',
+    cta: 'Start the conversation',
+    steps: [
+      {
+        title: 'Spec the solution',
+        body: 'We dig into the problem together, shape a solution and agree on clear, concrete deliverables before any code is written.',
+      },
+      {
+        title: 'Expectations and compensation',
+        body: 'Timelines, communication, scope and cost are agreed up front, fixed price or day rate, so there are no surprises later.',
+      },
+      {
+        title: 'Iterative design and build',
+        body: 'Short, quick loops of back and forth. You see working progress early and often, and your feedback shapes each round.',
+      },
+      {
+        title: 'Delivery and handoff',
+        body: 'Shipped to production with documentation and a proper handover, so you or your team can own it confidently from day one.',
+      },
+    ],
+  },
+  contact: {
+    title: 'Want to work together?',
+    titleAccent: 'Get in touch!',
+    email: 'Email me',
+  },
+  project: {
+    back: '← Back to selected work',
+    overviewEyebrow: 'OVERVIEW',
+    overviewTitle: 'The project',
+    impactEyebrow: 'IMPACT',
+    impactTitle: 'Highlights',
+    capabilitiesEyebrow: 'CAPABILITIES',
+    capabilitiesTitle: 'Features',
+    role: 'ROLE',
+    skillsUsed: 'SKILLS USED',
+    live: 'LIVE',
+    discuss: 'Discuss a similar project ↗',
+    moreWork: '← Explore more selected work',
+    getInTouch: 'Have a project in mind? Get in touch ↗',
+    screenshots: '{title} screenshots',
+    screenshotDevice: 'Screenshot device',
+    viewScreenshot: 'View screenshot',
+    desktop: 'Desktop',
+    mobile: 'Mobile',
+    desktopAlt: '{title} desktop screenshot',
+    mobileAlt: '{title} mobile screenshot',
+  },
+};
+
+type Shape<T> = T extends string
+  ? string
+  : T extends readonly (infer U)[]
+    ? readonly Shape<U>[]
+    : { [K in keyof T]: Shape<T[K]> };
+
+/** Every locale dictionary must match the English one key for key. */
+export type Dictionary = Shape<typeof en>;

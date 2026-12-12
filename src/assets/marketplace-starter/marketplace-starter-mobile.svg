@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="800" viewBox="0 0 450 800" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="m1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#669bbc"/><stop offset="1" stop-color="#003049"/></linearGradient>
+    <filter id="ms" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#003049" flood-opacity=".12"/></filter>
+  </defs>
+  <rect width="450" height="800" fill="#fffcf6"/>
+  <text x="24" y="30" font-size="13" fill="#003049" font-weight="700">9:41</text>
+  <rect x="396" y="19" width="28" height="13" rx="3" fill="none" stroke="#003049"/><rect x="398" y="21" width="20" height="9" rx="1.5" fill="#003049"/>
+  <text x="24" y="72" font-size="22" fill="#003049">‹</text>
+  <text x="225" y="70" font-size="17" fill="#003049" text-anchor="middle" font-family="Georgia, serif">Your Marketplace</text>
+  <text x="426" y="70" font-size="18" fill="#c1121f" text-anchor="end">♡</text>
+  <rect y="92" width="450" height="240" fill="url(#m1)"/>
+  <circle cx="190" cy="314" r="4" fill="#fffcf6"/><circle cx="208" cy="314" r="4" fill="#fffcf6" opacity=".5"/><circle cx="226" cy="314" r="4" fill="#fffcf6" opacity=".5"/><circle cx="244" cy="314" r="4" fill="#fffcf6" opacity=".5"/><circle cx="262" cy="314" r="4" fill="#fffcf6" opacity=".5"/>
+  <text x="24" y="368" font-size="20" fill="#003049" font-weight="700">2019 Defender 110</text>
+  <text x="24" y="398" font-size="24" fill="#c1121f" font-weight="700">£18,450</text>
+  <text x="426" y="396" font-size="12" fill="#627580" text-anchor="end">Bristol · 12 mi</text>
+  <g font-size="12" fill="#003049">
+    <rect x="24" y="414" width="64" height="28" rx="14" fill="#fdf0d5"/><text x="56" y="432" text-anchor="middle">2019</text>
+    <rect x="96" y="414" width="76" height="28" rx="14" fill="#fdf0d5"/><text x="134" y="432" text-anchor="middle">42k mi</text>
+    <rect x="180" y="414" width="68" height="28" rx="14" fill="#fdf0d5"/><text x="214" y="432" text-anchor="middle">Diesel</text>
+    <rect x="256" y="414" width="76" height="28" rx="14" fill="#fdf0d5"/><text x="294" y="432" text-anchor="middle">Manual</text>
+  </g>
+  <line x1="24" y1="462" x2="426" y2="462" stroke="#e7e1d8"/>
+  <circle cx="44" cy="492" r="20" fill="#003049"/><text x="44" y="497" font-size="13" fill="#fdf0d5" text-anchor="middle" font-weight="700">AK</text>
+  <text x="76" y="489" font-size="14" fill="#003049" font-weight="700">Avon 4x4 Ltd</text>
+  <text x="76" y="507" font-size="11" fill="#627580">Verified seller · replies in ~1 hr</text>
+  <g filter="url(#ms)"><rect x="24" y="534" width="402" height="128" rx="10" fill="#fffefa"/></g>
+  <text x="44" y="560" font-size="10" fill="#c1121f" font-weight="700" letter-spacing="1.4">YOUR OFFER</text>
+  <rect x="352" y="546" width="58" height="20" rx="10" fill="#fdf0d5"/><text x="381" y="560" font-size="9" fill="#b17908" text-anchor="middle" font-weight="700">COUNTER</text>
+  <text x="44" y="592" font-size="13" fill="#627580"><tspan text-decoration="line-through">£17,500</tspan>  →  <tspan fill="#003049" font-weight="700" font-size="16">£18,000</tspan></text>
+  <text x="44" y="614" font-size="11" fill="#627580">Seller countered · expires in 47 hours</text>
+  <rect x="44" y="626" width="176" height="26" rx="4" fill="#003049"/><text x="132" y="643" font-size="11" fill="#fffcf6" text-anchor="middle" font-weight="700">Accept £18,000</text>
+  <rect x="230" y="626" width="176" height="26" rx="4" fill="none" stroke="#d8cec0"/><text x="318" y="643" font-size="11" fill="#003049" text-anchor="middle" font-weight="700">Counter</text>
+  <rect x="24" y="680" width="230" height="34" rx="17" fill="#f1ece2"/><text x="40" y="701" font-size="12" fill="#003049">Can I view it on Saturday?</text>
+  <rect x="226" y="722" width="200" height="34" rx="17" fill="#003049"/><text x="242" y="743" font-size="12" fill="#fffcf6">Yes, any time after 10.</text>
+  <rect y="764" width="450" height="36" fill="#fffcf6"/>
+  <rect x="150" y="786" width="150" height="5" rx="2.5" fill="#003049"/>
+</svg>

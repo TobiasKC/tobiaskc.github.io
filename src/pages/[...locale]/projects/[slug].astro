@@ -1,0 +1,60 @@
+---
+import cvPdf from '@/assets/CV.pdf?url';
+import Features from '@/components/Features.astro';
+import Highlights from '@/components/Highlights.astro';
+import ProjectScreenshot from '@/components/ProjectScreenshot.astro';
+import { getProject, projects } from '@/data/projects';
+import { fmt, getLocale, localeParams, localizePath, t } from '@/i18n/utils';
+import Layout from '@/layouts/Layout.astro';
+import type { PageMeta } from '@/lib/constants';
+
+export function getStaticPaths() {
+  return localeParams().flatMap((locale) => projects.map(({ slug }) => ({ params: { locale, slug } })));
+}
+
+const locale = getLocale(Astro.url);
+const ui = t(locale);
+const project = getProject(Astro.params.slug ?? '');
+if (!project) return Astro.redirect(localizePath('/#work', locale), 302);
+const text = project.text[locale];
+const cvUrl = cvPdf;
+const email = 'mailto:tobycasey@live.co.uk';
+const workUrl = localizePath('/#work', locale);
+const meta: PageMeta = { title: `${project.title} — Tobias Casey`, description: text.intro, ogType: 'article' };
+const screenshotLabels = {
+  section: fmt(ui.project.screenshots, { title: project.title }),
+  device: ui.project.screenshotDevice,
+  legend: ui.project.viewScreenshot,
+  desktop: ui.project.desktop,
+  mobile: ui.project.mobile,
+  desktopAlt: fmt(ui.project.desktopAlt, { title: project.title }),
+  mobileAlt: fmt(ui.project.mobileAlt, { title: project.title }),
+};
+---
+
+<Layout {...meta}>
+  <main class="case-study">
+    <section class="case-hero shell">
+      <a class="back-link" href={workUrl}>{ui.project.back}</a>
+      <p class="eyebrow">{project.number} / {text.category}</p>
+      <h1>{project.title}</h1>
+      <p class="case-intro">{text.intro}</p>
+      <p class="case-role">{text.role}</p>
+      <a class="live-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">{text.liveLabel} <span aria-hidden="true">↗</span></a>
+    </section>
+    <ProjectScreenshot title={project.title} placeholder={project.screenshot} mobileImage={project.mobileImage} desktopImage={project.desktopImage} labels={screenshotLabels} />
+    <section class="case-content shell">
+      <div class="case-main">
+        <section><p class="eyebrow">{ui.project.overviewEyebrow}</p><h2>{ui.project.overviewTitle}</h2><p>{text.context}</p><p>{text.challenge}</p></section>
+        <section><p class="eyebrow">{ui.project.impactEyebrow}</p><h2>{ui.project.impactTitle}</h2><Highlights items={text.highlights} /></section>
+        <section><p class="eyebrow">{ui.project.capabilitiesEyebrow}</p><h2>{ui.project.capabilitiesTitle}</h2><Features items={text.features} /></section>
+      </div>
+      <aside class="case-sidebar"><span>{ui.project.role}</span><p>{text.role}</p><span>{ui.project.skillsUsed}</span><div class="case-tags">{project.tags.map((tag) => <span>{tag}</span>)}</div><span>{text.liveHeading ?? ui.project.live}</span><p><a href={project.liveUrl} target="_blank" rel="noopener noreferrer">{text.liveLabel} ↗</a></p><a href={email}>{ui.project.discuss}</a><a href={cvUrl} download="Tobias-Casey-CV.pdf">{ui.common.downloadCv} ↓</a></aside>
+    </section>
+    <section class="next-project shell"><a href={workUrl}>{ui.project.moreWork}</a><a href={email}>{ui.project.getInTouch}</a></section>
+  </main>
+</Layout>
+
+<style>
+  .shell{width:min(1000px,calc(100% - 48px));margin-inline:auto}.case-hero{padding-top:132px;padding-bottom:44px}.back-link,.next-project a{font-size:11px;color:var(--blue);text-decoration:none}.eyebrow{margin-top:48px;font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--blue)}h1{font-size:clamp(54px,9vw,100px);line-height:.95;letter-spacing:-.075em;margin:18px 0 22px}.case-intro{font:clamp(19px,2.7vw,27px)/1.45 Georgia,serif;max-width:740px;color:var(--blue);margin:0}.case-role{margin-top:24px;font-size:12px;color:var(--muted)}.live-link{display:inline-flex;align-items:center;gap:18px;margin-top:26px;min-height:45px;padding:0 18px;background:var(--blue);color:var(--paper);font-size:12px;font-weight:700;text-decoration:none;transition:background .2s,transform .2s}.live-link:hover{background:var(--red);transform:translateY(-3px)}.live-link span{font-size:16px}.case-sidebar p a{color:var(--blue);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}.case-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.case-tags span{padding:8px 11px;border:1px solid var(--line);border-radius:999px;font-size:10px;color:var(--blue)}.case-content{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:90px;padding-top:86px;padding-bottom:75px}.case-main section{margin-bottom:54px}.case-main .eyebrow{margin:0 0 13px}.case-main h2{font-size:30px;letter-spacing:-.05em;margin:0 0 16px}.case-main p,.case-main li{font-size:14px;line-height:1.85;color:var(--muted)}.case-main ul{padding-left:20px}.case-main li{padding:0 0 10px}.case-sidebar{align-self:start;position:sticky;top:30px;border-top:1px solid var(--line);padding-top:19px}.case-sidebar>span{font-size:9px;letter-spacing:.12em;color:var(--muted)}.case-sidebar p{font-size:12px;line-height:1.6;margin:9px 0 24px}.case-sidebar .case-tags{margin:10px 0 25px;gap:6px}.case-sidebar .case-tags span{font-size:9px;padding:6px 8px}.case-sidebar>a{display:block;font-size:11px;font-weight:700;color:var(--blue);text-decoration:none;margin-bottom:12px}.next-project{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px;padding-bottom:55px;gap:20px}@media(max-width:700px){.shell{width:calc(100% - 36px)}.case-hero{padding-top:106px}.case-content{grid-template-columns:1fr;gap:5px;padding-top:55px}.case-sidebar{position:static}.case-main section{margin-bottom:40px}.next-project{flex-direction:column}.eyebrow{margin-top:40px}}
+</style>

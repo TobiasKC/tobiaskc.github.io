@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="720" viewBox="0 0 1440 720" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#669bbc"/><stop offset="1" stop-color="#003049"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9cf7b"/><stop offset="1" stop-color="#b17908"/></linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f05a64"/><stop offset="1" stop-color="#780000"/></linearGradient>
+    <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c2d7e4"/><stop offset="1" stop-color="#477fa2"/></linearGradient>
+    <linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf0d5"/><stop offset="1" stop-color="#f5ae22"/></linearGradient>
+    <linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#355f79"/><stop offset="1" stop-color="#00131d"/></linearGradient>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#003049" flood-opacity=".10"/></filter>
+  </defs>
+  <rect width="1440" height="720" fill="#f7f3ea"/>
+  <!-- browser chrome -->
+  <rect width="1440" height="44" fill="#ece4d4"/>
+  <circle cx="24" cy="22" r="6" fill="#c1121f"/><circle cx="44" cy="22" r="6" fill="#f5ae22"/><circle cx="64" cy="22" r="6" fill="#669bbc"/>
+  <rect x="420" y="10" width="600" height="24" rx="12" fill="#fffcf6"/>
+  <text x="440" y="26" font-size="12" fill="#627580">yourmarketplace.com/search?<tspan fill="#003049">category=vehicles&amp;price=5000-20000&amp;sort=newest</tspan></text>
+  <!-- app header -->
+  <rect y="44" width="1440" height="64" fill="#fffcf6"/>
+  <line x1="0" y1="108" x2="1440" y2="108" stroke="#e7e1d8"/>
+  <rect x="32" y="60" width="32" height="32" rx="8" fill="#003049"/>
+  <text x="48" y="82" font-size="16" fill="#fdf0d5" text-anchor="middle" font-family="Georgia, serif" font-style="italic">m</text>
+  <text x="76" y="83" font-size="20" fill="#003049" font-family="Georgia, serif">Your Marketplace</text>
+  <rect x="324" y="58" width="560" height="36" rx="6" fill="#fff" stroke="#d8cec0"/>
+  <text x="340" y="81" font-size="13" fill="#9a9a9a">Search listings, sellers and categories…</text>
+  <circle cx="862" cy="76" r="7" fill="none" stroke="#c1121f" stroke-width="2"/><line x1="867" y1="81" x2="872" y2="86" stroke="#c1121f" stroke-width="2"/>
+  <text x="1084" y="81" font-size="13" fill="#003049" font-weight="600">Sell</text>
+  <text x="1140" y="81" font-size="13" fill="#003049" font-weight="600">Messages</text>
+  <circle cx="1214" cy="70" r="8" fill="#c1121f"/><text x="1214" y="74" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">3</text>
+  <text x="1240" y="81" font-size="13" fill="#003049" font-weight="600">Offers</text>
+  <circle cx="1390" cy="76" r="16" fill="#fdf0d5" stroke="#003049"/><text x="1390" y="81" font-size="12" fill="#003049" text-anchor="middle" font-weight="700">JD</text>
+  <!-- filters sidebar -->
+  <g filter="url(#s)"><rect x="32" y="128" width="268" height="560" rx="8" fill="#fffefa"/></g>
+  <text x="52" y="160" font-size="10" fill="#c1121f" font-weight="700" letter-spacing="1.6">FILTERS</text>
+  <text x="52" y="192" font-size="12" fill="#003049" font-weight="700">Category</text>
+  <rect x="52" y="204" width="74" height="26" rx="13" fill="#003049"/><text x="89" y="221" font-size="11" fill="#fffcf6" text-anchor="middle">Vehicles</text>
+  <rect x="132" y="204" width="74" height="26" rx="13" fill="none" stroke="#d8cec0"/><text x="169" y="221" font-size="11" fill="#003049" text-anchor="middle">Property</text>
+  <rect x="212" y="204" width="68" height="26" rx="13" fill="none" stroke="#d8cec0"/><text x="246" y="221" font-size="11" fill="#003049" text-anchor="middle">Tools</text>
+  <text x="52" y="266" font-size="12" fill="#003049" font-weight="700">Price range</text>
+  <line x1="56" y1="290" x2="276" y2="290" stroke="#e7e1d8" stroke-width="4" stroke-linecap="round"/>
+  <line x1="96" y1="290" x2="210" y2="290" stroke="#c1121f" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="96" cy="290" r="8" fill="#fff" stroke="#c1121f" stroke-width="2"/><circle cx="210" cy="290" r="8" fill="#fff" stroke="#c1121f" stroke-width="2"/>
+  <text x="52" y="318" font-size="11" fill="#627580">£5,000</text><text x="280" y="318" font-size="11" fill="#627580" text-anchor="end">£20,000</text>
+  <text x="52" y="356" font-size="12" fill="#003049" font-weight="700">Year</text>
+  <rect x="52" y="368" width="108" height="30" rx="4" fill="#fff" stroke="#d8cec0"/><text x="64" y="388" font-size="11" fill="#003049">2016</text>
+  <rect x="172" y="368" width="108" height="30" rx="4" fill="#fff" stroke="#d8cec0"/><text x="184" y="388" font-size="11" fill="#003049">2024</text>
+  <text x="52" y="432" font-size="12" fill="#003049" font-weight="700">Fuel type</text>
+  <rect x="52" y="446" width="14" height="14" rx="3" fill="#003049"/><path d="M55 453l3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/><text x="76" y="458" font-size="12" fill="#003049">Diesel</text>
+  <rect x="52" y="472" width="14" height="14" rx="3" fill="#003049"/><path d="M55 479l3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/><text x="76" y="484" font-size="12" fill="#003049">Hybrid</text>
+  <rect x="52" y="498" width="14" height="14" rx="3" fill="none" stroke="#b9b0a2"/><text x="76" y="510" font-size="12" fill="#003049">Electric</text>
+  <text x="52" y="546" font-size="12" fill="#003049" font-weight="700">Location</text>
+  <rect x="52" y="558" width="228" height="30" rx="4" fill="#fff" stroke="#d8cec0"/><text x="64" y="578" font-size="11" fill="#003049">Bristol · within 25 miles</text>
+  <line x1="52" y1="616" x2="280" y2="616" stroke="#e7e1d8"/>
+  <text x="52" y="642" font-size="10" fill="#627580">Filters generated from</text>
+  <text x="52" y="660" font-size="11" fill="#c1121f" font-family="Menlo, monospace">category attributes</text>
+  <!-- results -->
+  <text x="324" y="148" font-size="22" fill="#003049" font-family="Georgia, serif">1,248 vehicles</text>
+  <text x="1060" y="146" font-size="12" fill="#627580" text-anchor="end">Sort: <tspan fill="#003049" font-weight="700">Newest ▾</tspan></text>
+  <g font-size="12">
+    <g filter="url(#s)"><rect x="324" y="166" width="232" height="250" rx="8" fill="#fffefa"/></g>
+    <path d="M324 174a8 8 0 0 1 8-8h216a8 8 0 0 1 8 8v132H324z" fill="url(#g1)"/>
+    <text x="340" y="332" fill="#003049" font-weight="700" font-size="13">2019 Defender 110</text><text x="340" y="354" fill="#c1121f" font-weight="700" font-size="15">£18,450</text><text x="340" y="378" fill="#627580" font-size="11">42k mi · Diesel · Bristol</text>
+    <rect x="340" y="388" width="58" height="18" rx="9" fill="#fdf0d5"/><text x="369" y="401" fill="#b17908" font-size="9" text-anchor="middle" font-weight="700">OFFERS</text>
+    <g filter="url(#s)"><rect x="576" y="166" width="232" height="250" rx="8" fill="#fffefa"/></g>
+    <path d="M576 174a8 8 0 0 1 8-8h216a8 8 0 0 1 8 8v132H576z" fill="url(#g2)"/>
+    <text x="592" y="332" fill="#003049" font-weight="700" font-size="13">2021 Transit Custom</text><text x="592" y="354" fill="#c1121f" font-weight="700" font-size="15">£16,900</text><text x="592" y="378" fill="#627580" font-size="11">31k mi · Diesel · Bath</text>
+    <g filter="url(#s)"><rect x="828" y="166" width="232" height="250" rx="8" fill="#fffefa"/></g>
+    <path d="M828 174a8 8 0 0 1 8-8h216a8 8 0 0 1 8 8v132H828z" fill="url(#g3)"/>
+    <text x="844" y="332" fill="#003049" font-weight="700" font-size="13">2018 Volvo XC60</text><text x="844" y="354" fill="#c1121f" font-weight="700" font-size="15">£14,250</text><text x="844" y="378" fill="#627580" font-size="11">58k mi · Hybrid · Swindon</text>
+    <rect x="844" y="388" width="58" height="18" rx="9" fill="#fdf0d5"/><text x="873" y="401" fill="#b17908" font-size="9" text-anchor="middle" font-weight="700">OFFERS</text>
+    <g filter="url(#s)"><rect x="324" y="436" width="232" height="252" rx="8" fill="#fffefa"/></g>
+    <path d="M324 444a8 8 0 0 1 8-8h216a8 8 0 0 1 8 8v132H324z" fill="url(#g4)"/>
+    <text x="340" y="602" fill="#003049" font-weight="700" font-size="13">2020 Outlander PHEV</text><text x="340" y="624" fill="#c1121f" font-weight="700" font-size="15">£19,750</text><text x="340" y="648" fill="#627580" font-size="11">36k mi · Hybrid · Cardiff</text>
+    <g filter="url(#s)"><rect x="576" y="436" width="232" height="252" rx="8" fill="#fffefa"/></g>
+    <path d="M576 444a8 8 0 0 1 8-8h216a8 8 0 0 1 8 8v132H576z" fill="url(#g5)"/>
+    <text x="592" y="602" fill="#003049" font-weight="700" font-size="13">2017 Hilux Invincible</text><text x="592" y="624" fill="#c1121f" font-weight="700" font-size="15">£15,500</text><text x="592" y="648" fill="#627580" font-size="11">67k mi · Diesel · Gloucester</text>
+    <g filter="url(#s)"><rect x="828" y="436" width="232" height="252" rx="8" fill="#fffefa"/></g>
+    <path d="M828 444a8 8 0 0 1 8-8h216a8 8 0 0 1 8 8v132H828z" fill="url(#g6)"/>
+    <text x="844" y="602" fill="#003049" font-weight="700" font-size="13">2022 Kuga ST-Line</text><text x="844" y="624" fill="#c1121f" font-weight="700" font-size="15">£19,995</text><text x="844" y="648" fill="#627580" font-size="11">18k mi · Hybrid · Exeter</text>
+    <rect x="844" y="658" width="58" height="18" rx="9" fill="#fdf0d5"/><text x="873" y="671" fill="#b17908" font-size="9" text-anchor="middle" font-weight="700">OFFERS</text>
+  </g>
+  <!-- offer thread -->
+  <g filter="url(#s)"><rect x="1084" y="128" width="324" height="300" rx="8" fill="#fffefa"/></g>
+  <text x="1104" y="160" font-size="10" fill="#c1121f" font-weight="700" letter-spacing="1.6">OFFER · 2019 DEFENDER 110</text>
+  <line x1="1116" y1="190" x2="1116" y2="330" stroke="#e7e1d8" stroke-width="2"/>
+  <circle cx="1116" cy="190" r="7" fill="#669bbc"/>
+  <text x="1134" y="187" font-size="12" fill="#003049" font-weight="700">Buyer offered £17,500</text><text x="1134" y="204" font-size="11" fill="#627580">Pending · 2 days ago</text>
+  <circle cx="1116" cy="260" r="7" fill="#f5ae22"/>
+  <text x="1134" y="257" font-size="12" fill="#003049" font-weight="700">Seller countered £18,000</text><text x="1134" y="274" font-size="11" fill="#627580">Countered · yesterday</text>
+  <circle cx="1116" cy="330" r="7" fill="#c1121f"/>
+  <text x="1134" y="327" font-size="12" fill="#003049" font-weight="700">Buyer accepted £18,000</text><text x="1134" y="344" font-size="11" fill="#627580">Accepted · 4 min ago</text>
+  <rect x="1104" y="372" width="140" height="36" rx="4" fill="#003049"/><text x="1174" y="395" font-size="12" fill="#fffcf6" text-anchor="middle" font-weight="700">Open conversation</text>
+  <rect x="1254" y="372" width="134" height="36" rx="4" fill="none" stroke="#d8cec0"/><text x="1321" y="395" font-size="12" fill="#003049" text-anchor="middle" font-weight="700">View history</text>
+  <!-- config -->
+  <g filter="url(#s)"><rect x="1084" y="448" width="324" height="240" rx="8" fill="#003049"/></g>
+  <g font-family="Menlo, Consolas, monospace" font-size="12">
+    <text x="1104" y="480" fill="#85afc9">// marketplace.config.ts</text>
+    <text x="1104" y="508" fill="#fdf0d5">features: {</text>
+    <text x="1124" y="530" fill="#a7e0ff">messaging: <tspan fill="#f9cf7b">true</tspan>,</text>
+    <text x="1124" y="552" fill="#a7e0ff">offers: <tspan fill="#f9cf7b">true</tspan>,</text>
+    <text x="1124" y="574" fill="#a7e0ff">notifications: <tspan fill="#f9cf7b">true</tspan>,</text>
+    <text x="1124" y="596" fill="#a7e0ff">subscriptions: <tspan fill="#f9cf7b">true</tspan>,</text>
+    <text x="1124" y="618" fill="#a7e0ff">reviews: <tspan fill="#f05a64">false</tspan>,</text>
+    <text x="1104" y="640" fill="#fdf0d5">},</text>
+    <text x="1104" y="668" fill="#fdf0d5">vertical: <tspan fill="#f9cf7b">"vehicles"</tspan>,</text>
+  </g>
+</svg>

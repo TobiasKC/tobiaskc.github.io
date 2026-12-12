@@ -1,19 +1,23 @@
 ---
 // src/layouts/Layout.astro
+import Footer from '@/components/Footer.astro';
 import Header from '@/components/Header.astro';
 import Head from '@/components/Head.astro';
+import { getLocale } from '@/i18n/utils';
 import '@/styles/global.css';
 import type { PageMeta } from '@/lib/constants';
 
 const props = Astro.props as PageMeta;
+const locale = getLocale(Astro.url);
 ---
 
 <!doctype html>
-<html lang='en'>
+<html lang={locale}>
   <Head {...props} />
   <body>
     <Header />
     <slot />
+    <Footer />
   </body>
 </html>
 

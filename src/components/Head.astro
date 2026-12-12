@@ -2,6 +2,8 @@
 // src/components/Head.astro
 import { SITE_CONFIG, DEFAULT_PAGE_META, SEO_DEFAULTS, PATHS } from '@/lib/constants';
 import type { PageMeta } from '@/lib/constants';
+import { ogLocales } from '@/i18n/config';
+import { alternatePaths, getLocale } from '@/i18n/utils';
 
 const props = Astro.props as PageMeta;
 
@@ -15,9 +17,14 @@ const {
 } = props;
 
 // URLパスの生成
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || SITE_CONFIG.url);
 const ogImageURL = new URL(ogImage, Astro.site || SITE_CONFIG.url);
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const locale = getLocale(Astro.url);
+const alternates = alternatePaths(Astro.url).map(({ locale, path }) => ({
+  locale,
+  href: new URL(path, Astro.site || SITE_CONFIG.url).href,
+}));
+const canonicalHref = alternates.find((alt) => alt.locale === locale)?.href ?? alternates[0].href;
 ---
 
 <head>
@@ -29,7 +36,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
   <meta name='description' content={description} />
   <meta name='robots' content={`${noindex ? 'noindex' : 'index'},${nofollow ? 'nofollow' : 'follow'}`} />
   <meta name='generator' content={Astro.generator} />
-  <link rel='canonical' href={canonicalURL.href} />
+  <link rel='canonical' href={canonicalHref} />
+  {alternates.map(({ locale, href }) => <link rel='alternate' hreflang={locale} href={href} />)}
+  <link rel='alternate' hreflang='x-default' href={alternates[0].href} />
 
   <!-- セキュリティとパフォーマンス -->
   <meta http-equiv='X-Content-Type-Options' content='nosniff' />
@@ -43,9 +52,10 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
   <meta property='og:site_name' content={SITE_CONFIG.name} />
   <meta property='og:title' content={title} />
   <meta property='og:description' content={description} />
-  <meta property='og:url' content={canonicalURL.href} />
+  <meta property='og:url' content={canonicalHref} />
   <meta property='og:image' content={ogImageURL.href} />
-  <meta property='og:locale' content={SITE_CONFIG.locale} />
+  <meta property='og:locale' content={ogLocales[locale]} />
+  {alternates.filter((alt) => alt.locale !== locale).map((alt) => <meta property='og:locale:alternate' content={ogLocales[alt.locale]} />)}
 
   <!-- Twitter Card -->
   <meta name='twitter:card' content={SEO_DEFAULTS.twitterCard} />
@@ -62,20 +72,27 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
   {/* スロット: 追加のhead要素をここに挿入可能 */}
   <slot />
 
-  <!-- ダークモード検知スクリプト -->
+  <!-- Theme: apply the saved choice (or the OS preference) before first paint to avoid a flash. -->
   <script is:inline>
-    // システムのダークモード設定を検知
-    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      document.documentElement.classList.add('dark');
-    }
-
-    // ダークモード設定の変更を監視
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-      if (e.matches) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-    });
+    (() => {
+      const root = document.documentElement;
+      const query = window.matchMedia('(prefers-color-scheme: dark)');
+      const stored = () => {
+        try {
+          return localStorage.getItem('theme');
+        } catch {
+          return null;
+        }
+      };
+      const apply = () => {
+        const saved = stored();
+        root.classList.toggle('dark', saved ? saved === 'dark' : query.matches);
+      };
+      apply();
+      // Follow the OS only while the visitor hasn't picked a theme themselves.
+      query.addEventListener('change', () => {
+        if (!stored()) apply();
+      });
+    })();
   </script>
 </head>

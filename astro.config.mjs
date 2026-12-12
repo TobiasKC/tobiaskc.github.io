@@ -29,6 +29,11 @@ export default defineConfig({
   site: siteUrl,
   base: process.env.PUBLIC_BASE_URL ? process.env.PUBLIC_BASE_URL : baseUrl,
   outDir: process.env.PUBLIC_BASE_URL ? './dist' : outDirUrl,
+  i18n: {
+    locales: ['en', 'de', 'fr', 'es'], // keep in sync with src/i18n/config.ts
+    defaultLocale: 'en',
+    routing: { prefixDefaultLocale: false },
+  },
   compressHTML: false, // htmlを圧縮するか否か デフォルトでは圧縮を解除しています。
   build: {
     // スタイルシートをインライン化するかどうか

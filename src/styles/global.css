@@ -10,8 +10,21 @@
   --steel-blue-100: #122028; --steel-blue-200: #233f51; --steel-blue-300: #355f79; --steel-blue-400: #477fa2; --steel-blue-500: #669bbc; --steel-blue-600: #85afc9; --steel-blue-700: #a4c3d7; --steel-blue-800: #c2d7e4; --steel-blue-900: #e1ebf2;
   --molten-lava: var(--molten-lava-500); --brick-red: var(--brick-red-500); --papaya-whip: var(--papaya-whip-500); --deep-space-blue: var(--deep-space-blue-500); --steel-blue: var(--steel-blue-500);
   /* Semantic roles make the visual theme easy to adjust without touching components. */
-  --paper: var(--papaya-whip-900); --paper-deep: var(--papaya-whip-800); --ink: var(--deep-space-blue-500); --blue: var(--deep-space-blue-500); --red: var(--brick-red-500); --red-soft: #c1121f1a; --muted: #627580; --line: #00304920;
+  --paper: var(--papaya-whip-900); --paper-deep: var(--papaya-whip-800); --surface: #fffefa; --ink: var(--deep-space-blue-500); --blue: var(--deep-space-blue-500); --red: var(--brick-red-500); --red-soft: #c1121f1a; --muted: #627580; --line: #00304920;
+  /* Inverse blocks (hero art, process section) and the red contact band. */
+  --inverse-bg: var(--deep-space-blue-500); --inverse-fg: var(--papaya-whip-900); --red-bg: var(--brick-red-500); --on-red: var(--papaya-whip-900);
+  --shadow: #00304922; --shadow-strong: #00304935; --screen-bg: #e8e2d4; --screen-gradient: radial-gradient(ellipse at 50% 35%,#f5f3ea 0%,#e5e8df 72%,#dce2d8 100%);
   --radius: .625rem;
+  color-scheme: light;
+}
+
+/* Dark theme: deep-space blues for surfaces, papaya cream for ink, lifted brick red for accents. */
+:root.dark {
+  --paper: var(--deep-space-blue-200); --paper-deep: var(--deep-space-blue-300); --surface: var(--deep-space-blue-400);
+  --ink: var(--papaya-whip-500); --blue: var(--papaya-whip-500); --red: var(--brick-red-700); --red-soft: #f05a6426; --muted: var(--steel-blue-600); --line: #fdf0d51f;
+  --inverse-bg: #0a3a55; --inverse-fg: var(--papaya-whip-500); --red-bg: var(--brick-red-400); --on-red: var(--papaya-whip-500);
+  --shadow: #00000088; --shadow-strong: #000000aa; --screen-bg: var(--deep-space-blue-400); --screen-gradient: radial-gradient(ellipse at 50% 35%,#0a3a55 0%,var(--deep-space-blue-400) 72%,var(--deep-space-blue-300) 100%);
+  color-scheme: dark;
 }
 
 @theme {
@@ -26,6 +39,6 @@
 @variant dark (&:is(.dark *));
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); }
+body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); transition: background-color .2s, color .2s; }
 ::selection { background: var(--papaya-whip-300); color: var(--deep-space-blue-500); }
-:focus-visible { outline: 2px solid var(--brick-red-500); outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
