@@ -1,6 +1,8 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import ProjectScreenshot from '@/components/ProjectScreenshot.astro';
+import Highlights from '@/components/Highlights.astro';
+import Features from '@/components/Features.astro';
 import exomarketDesktop from '@/assets/exomarket/exomarket-desktop.jpeg';
 import exomarketMobile from '@/assets/exomarket/exomarket-mobile.jpeg';
 import naturecubeDesktop from '@/assets/naturecube/naturecube-desktop.png';
@@ -16,8 +18,8 @@ const projects = {
     role: 'Software Engineer at Okala · End-to-end product engineering',
     context: 'NatureCube supports environmental monitoring work across 98 organisations, 119 projects and more than 500 users. The product brings operational workflows and spatial analysis together, helping teams make sense of environmental data in one place.',
     challenge: 'The platform needed to serve different organisations and projects while making complex geographic information useful to people doing practical environmental work. Access and workflows had to reflect the way teams collaborate.',
-    work: ['Built and evolved production web product features across the full stack.', 'Developed spatial analytics and data-rich dashboard experiences.', 'Supported role-based access control for organisations, projects and users.', 'Owned delivery and production support as part of end-to-end engineering work.'],
-    outcome: 'A production environmental monitoring platform serving 98 organisations, 119 projects and 500+ users.',
+    features: ['Interactive maps', 'Spatial analytics', 'Data dashboards', 'Role-based access control', 'Multi-organisation workspaces', 'Project management', 'User management', 'Automated data pipelines'],
+    highlights: ['Designed and scaled the platform to support 98 organisations, 119 projects and 500+ users.', 'Sole technical owner, responsible for architecture, implementation and deployment end to end.', 'Built dashboards and spatial analytics using Mapbox, Turf.js and GIS data types.', 'Delivered role-based access control across organisations, projects and users.', 'Built Python automation and data processing pipelines for internal operations and analytics.'],
     tags: ['React', 'TypeScript', 'GIS', 'Spatial analytics', 'Role-based access', 'Production systems'],
     screenshot: 'NATURECUBE SCREENSHOT', mobileImage: naturecubeMobile, desktopImage: naturecubeDesktop
   },
@@ -27,8 +29,8 @@ const projects = {
     role: 'Founder · Full-stack product engineering',
     context: 'ExoMarket is an independently owned marketplace SaaS. It supports the full buyer and seller journey, from discovering specialist listings to communicating, purchasing and managing fulfilment.',
     challenge: 'Marketplace products combine many connected workflows: searchable inventory, seller subscriptions, buyer and seller communications, orders and payments. Search also needed to stay useful across more than 2.2 million database records.',
-    work: ['Designed and built a full-stack product using Next.js, PostgreSQL, Supabase and Vercel.', 'Implemented listing discovery, fuzzy and substring search, messaging, reviews and seller analytics.', 'Built subscription plans, trials and promotion code support with Stripe.', 'Created transaction and order lifecycle workflows, plus transactional email using Resend.', 'Optimised search queries and indexing across taxonomy and vernacular data.'],
-    outcome: 'Reduced search query latency from more than 30 seconds to under 5 seconds across 2.2M+ records, while delivering the core marketplace lifecycle.',
+    features: ['Magic Links Authentication', 'Media Storage', 'SEO Optimisation', 'CSV Upload', 'Fuzzy & substring search', 'Real-time messaging', 'Reviews & ratings', 'Stripe subscriptions & free trials', 'Promotion codes', 'Order lifecycle management', 'Seller analytics', 'Transactional email'],
+    highlights: ['Cut search latency from 30+ seconds to under 5 seconds across 2.2M+ PostgreSQL records through indexing and query optimisation.', 'Architected the full stack on Next.js, PostgreSQL (Supabase) and Vercel, operated under independent LLC ownership.', 'Shipped end-to-end buyer–seller flows covering listings, real-time messaging, reviews, payments, orders and seller analytics.', 'Integrated Stripe subscriptions and feature gating, with free trials and promotion codes for onboarding.', 'Designed a scalable data model for marketplace workflows, transactions and messaging state, with Resend handling transactional email.'],
     tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase', 'Stripe', 'Search optimisation', 'Resend'],
     screenshot: 'EXOMARKET SCREENSHOT', mobileImage: exomarketMobile, desktopImage: exomarketDesktop
   },
@@ -38,8 +40,8 @@ const projects = {
     role: 'Software Engineer at Okala · Mobile architecture and delivery',
     context: 'Field teams needed a dependable way to complete environmental assessment surveys in remote locations. The work supported assessments valued at $6M, so mobile reliability and continuity in the field mattered.',
     challenge: 'The existing mobile codebase needed a stronger foundation, and field workflows had to remain useful when network access was unavailable. GPS tracking, local data and later synchronisation all had to work together.',
-    work: ['Re-architected an outsourced mobile codebase into a scalable Expo and React Native application.', 'Built offline-first survey workflows using SQLite for local data.', 'Implemented background sync pipelines for reconnecting and transferring field records.', 'Added GPS tracking and mapping support for survey activity.', 'Delivered a production alpha within two months.'],
-    outcome: 'A production-ready field companion supporting remote survey workflows, with offline data capture and background synchronisation.',
+    features: ['Offline data capture', 'Background sync', 'GPS tracking', 'Interactive mapping', 'Survey workflows', 'Local SQLite storage'],
+    highlights: ['Re-architected an outsourced codebase into a scalable Expo and React Native app, reaching production alpha within two months.', 'Enabled survey workflows for environmental assessments valued at $6M.', 'Built offline-first data capture on SQLite, with background sync pipelines and GPS tracking.', 'Diagnosed and resolved device-specific performance failures in production, notably on Google Pixel devices.'],
     tags: ['React Native', 'Expo', 'SQLite', 'GPS', 'Offline-first', 'Background sync', 'Mapping'],
     screenshot: 'FIELD APP SCREENSHOT', mobileImage: fieldMobile, desktopImage: fieldDesktop
   }
@@ -68,10 +70,9 @@ const meta: PageMeta = { title: `${project.title} — Tobias Casey`, description
     <ProjectScreenshot title={project.title} placeholder={project.screenshot} mobileImage={'mobileImage' in project ? project.mobileImage : undefined} desktopImage={'desktopImage' in project ? project.desktopImage : undefined} />
     <section class="case-content shell">
       <div class="case-main">
-        <section><p class="eyebrow">OVERVIEW</p><h2>The project</h2><p>{project.context}</p></section>
-        <section><p class="eyebrow">THE PROBLEM</p><h2>The challenge</h2><p>{project.challenge}</p></section>
-        <section><p class="eyebrow">MY CONTRIBUTION</p><h2>What I did</h2><ul>{project.work.map((item) => <li>{item}</li>)}</ul></section>
-        <section><p class="eyebrow">RESULT</p><h2>What changed</h2><p>{project.outcome}</p></section>
+        <section><p class="eyebrow">OVERVIEW</p><h2>The project</h2><p>{project.context}</p><p>{project.challenge}</p></section>
+        <section><p class="eyebrow">IMPACT</p><h2>Highlights</h2><Highlights items={project.highlights} /></section>
+        <section><p class="eyebrow">CAPABILITIES</p><h2>Features</h2><Features items={project.features} /></section>
       </div>
       <aside class="case-sidebar"><span>ROLE</span><p>{project.role}</p><span>SKILLS USED</span><div class="case-tags">{project.tags.map((tag) => <span>{tag}</span>)}</div><a href="mailto:tobycasey@live.co.uk">Discuss a similar project ↗</a></aside>
     </section>
