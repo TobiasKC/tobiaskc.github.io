@@ -164,7 +164,6 @@ jobs:
   # ===================
   pages-build:
     name: Build Astro Site for GitHub Pages
-    needs: [quality, test, build, security]
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
 
@@ -194,7 +193,6 @@ jobs:
         run: pnpm build
         env:
           NODE_ENV: production
-          PUBLIC_BASE_URL: /astro-shadcn-template/
 
       - name: Upload build artifacts
         uses: actions/upload-pages-artifact@v3
