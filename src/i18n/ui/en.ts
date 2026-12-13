@@ -66,7 +66,7 @@ export const en = {
     titleAccent: 'work.',
     asideLine1: 'A practical toolkit for shipping,',
     asideLine2: 'improving and supporting products.',
-    note: 'Experience across enterprise climate analytics at Willis Towers Watson, startup products as sole engineer, and a marketplace I founded.',
+    note: 'Taught spreadsheets about the climate at Willis Towers Watson. Was the entire engineering team at a startup. Dreamed up a marketplace, then shipped it.',
     foot: 'ENTERPRISE · STARTUP · FOUNDER',
     searchPlaceholder: 'Looking for a skill?',
     searchAria: 'Search skills',
