@@ -76,7 +76,7 @@ export const getCurrentAssetsUrl = () => (ASSETS_URL.STATUS ? ASSETS_URL[getCurr
 export const SITE_CONFIG = {
   name: 'Tobias Casey',
   title: 'Full-stack software engineer',
-  description: 'Tobias Casey is a Glasgow-based full-stack software engineer building thoughtful digital products.',
+  description: 'Tobias Casey is a full-stack software engineer building thoughtful digital products, working remotely from anywhere in the world.',
   url: getCurrentSiteUrl(),
   author: 'Tobias Casey',
   locale: 'en_GB',

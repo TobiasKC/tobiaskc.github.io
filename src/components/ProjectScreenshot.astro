@@ -35,8 +35,8 @@ const group = `device-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
     <label><input type="radio" name={group} value="mobile" /> {labels.mobile}</label>
   </fieldset>
   <div class="screenshot-frame">
-    {desktopImage ? <img class="screenshot-image" data-device="desktop" src={desktopImage.src} alt={labels.desktopAlt} /> : <div class="screenshot-placeholder" data-device="desktop"><span>⌖</span><strong>{placeholder} · DESKTOP</strong><small>Replace this space with project imagery</small></div>}
-    {mobileImage ? <img class="screenshot-image" data-device="mobile" src={mobileImage.src} alt={labels.mobileAlt} hidden /> : <div class="screenshot-placeholder" data-device="mobile" hidden><span>⌖</span><strong>{placeholder} · MOBILE</strong><small>Replace this space with project imagery</small></div>}
+    {desktopImage ? <img class="screenshot-image" data-device="desktop" src={desktopImage.src} width={desktopImage.width} height={desktopImage.height} decoding="async" alt={labels.desktopAlt} /> : <div class="screenshot-placeholder" data-device="desktop"><span>⌖</span><strong>{placeholder} · DESKTOP</strong><small>Replace this space with project imagery</small></div>}
+    {mobileImage ? <img class="screenshot-image" data-device="mobile" src={mobileImage.src} width={mobileImage.width} height={mobileImage.height} decoding="async" alt={labels.mobileAlt} hidden /> : <div class="screenshot-placeholder" data-device="mobile" hidden><span>⌖</span><strong>{placeholder} · MOBILE</strong><small>Replace this space with project imagery</small></div>}
   </div>
 </section>
 
@@ -68,7 +68,7 @@ const group = `device-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   .project-screenshot{width:min(1000px,calc(100% - 48px));margin:0 auto 0}
   .device-picker{display:flex;align-items:center;justify-content:flex-start;gap:16px;border:0;padding:0;margin:0 0 12px;color:var(--muted);font-size:12px}
   .device-picker legend{float:left;margin:0 4px 0 0;padding:0;color:var(--blue);font-size:12px;font-weight:600}
-  .device-picker label{display:flex;align-items:center;gap:6px;cursor:pointer}
+  .device-picker label{display:flex;align-items:center;gap:8px;min-height:44px;padding-inline:6px;cursor:pointer}.device-picker input{width:18px;height:18px;margin:0}.device-picker input:focus-visible{outline:2px solid var(--red);outline-offset:3px}
   .device-picker input{accent-color:var(--blue)}
   .screenshot-frame{display:flex;justify-content:center;align-items:flex-start;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--screen-bg)}
   .screenshot-image{display:block;width:100%;height:auto}

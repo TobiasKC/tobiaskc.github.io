@@ -3,18 +3,20 @@
 import Footer from '@/components/Footer.astro';
 import Header from '@/components/Header.astro';
 import Head from '@/components/Head.astro';
-import { getLocale } from '@/i18n/utils';
+import { getLocale, t } from '@/i18n/utils';
 import '@/styles/global.css';
 import type { PageMeta } from '@/lib/constants';
 
 const props = Astro.props as PageMeta;
 const locale = getLocale(Astro.url);
+const ui = t(locale);
 ---
 
 <!doctype html>
 <html lang={locale}>
   <Head {...props} />
   <body>
+    <a class="skip-link" href="#main">{ui.nav.skip}</a>
     <Header />
     <slot />
     <Footer />
